@@ -165,7 +165,7 @@ def spiral(days, total, t):
     body = (f'<g transform="translate({cx} {cy}) scale(1 .6)">'
             f'<g class="spin"><circle r="352" fill="none"/>{"".join(dots)}'
             f'<circle r="4.5" fill="{t["star"]}"/></g></g>')
-    caption = f"{total:,} · COMMITS · LAST 365 DAYS"
+    caption = f"{total:,} · CONTRIBUTIONS · LAST 365 DAYS"
     body += text(cx, h - 18, spaced(caption), 12, t["mid"], "middle")
     return svg(W, h, body, style)
 
