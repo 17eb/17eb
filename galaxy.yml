@@ -39,6 +39,25 @@ projects:
   - name: Pilynx
     desc: in orbit · building now
 
+# The spiral: one star per day of the last year, oldest at the centre.
+galaxy:
+  intro: true             # stars draw in from centre to today on load
+  regions:                # each project's busiest stretch becomes a labelled cluster
+    enabled: true
+    tint: false           # true = one muted colour per project
+    min_commits: 3        # no label below this many commits in the last year
+    window_days: 21       # length of the stretch used to find the cluster
+  supernova: true         # pulsing ring on the busiest day
+  today_marker: true
+  past_years: 2           # small galaxies for earlier years (0 = off)
+  milestones:             # optional labels on specific days
+    - date: 2026-09-10
+      label: Incisight
+    - date: 2026-09-26
+      label: IBM Bob
+    - date: 2026-10-04
+      label: NASA Space Apps
+
 stack:
   - python · pytorch · transformers · django
   - typescript · react · supabase · mcp
