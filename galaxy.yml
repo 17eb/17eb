@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────
+#  Galaxy profile config - edit this file, the Action does the rest.
+#  Every run regenerates assets/*.svg and README.md from here.
+# ─────────────────────────────────────────────────────────────
+
+username: 17eb            # GitHub login used for the contribution spiral
+
+name: DEB
+tagline: software engineer · building with language models
+
+links:                    # shown as small text links under the header
+  - label: linkedin
+    url: https://linkedin.com/in/karl-deavin-san-juan-4629a6370
+  - label: github
+    url: https://github.com/17eb
+  - label: email
+    url: mailto:deavinsanjuan@gmail.com
+
+about:
+  based in: Manila, PH
+  studying: Software Engineering · FEU Tech
+  thesis: PhilBERT · NLP for Philippine law
+  interests: NLP, AI agents, geospatial systems
+
+# Selected work. `repo` is owner/name: the row links there, and the
+# little star before the name is sized by the repo's real commit count.
+# Leave `repo` out for work with no public repo (no link, dim star).
+projects:
+  - name: PhilBERT
+    desc: legal language model, trained on TPUs
+  - name: COBOL Bridge
+    repo: 17eb/IBM-HACKATHON-BOB
+    desc: MCP server for legacy COBOL → Java
+  - name: AgriChat
+    repo: 17eb/agrichat
+    desc: SMS crop-rotation advisor · NASA Space Apps
+  - name: Pindu
+    desc: shared map of saved date spots
+  - name: Pilynx
+    desc: in orbit · building now
+
+stack:
+  - python · pytorch · transformers · django
+  - typescript · react · supabase · mcp
+
+# Hackathons as stars on a line. size: 1 (small) to 5 (big).
+# `url` is optional. `pending: true` draws a dashed placeholder star.
+missions:
+  - label: GCash
+    size: 2.5
+  - label: Incisight
+    url: https://github.com/17eb/Incisight
+    size: 3
+  - label: NASA
+    url: https://github.com/17eb/agrichat
+    size: 4
+  - label: DevKada
+    size: 3
+  - label: IBM Bob
+    url: https://github.com/17eb/IBM-HACKATHON-BOB
+    size: 4.5
+  - label: next
+    pending: true
+    size: 1.5
+
+now:
+  building: Pilynx
+  learning: computer vision
+  next: a pile-testing startup, 2027
+
+# Optional. Short lines about things you learned recently. Delete to hide.
+field_notes:
+  - TPUs are fast until your data loader isn't.
+  - Ship the SMS version first; the app can wait.
+
+footer: thanks for drifting by
+coordinates: 14.6°N 121.0°E

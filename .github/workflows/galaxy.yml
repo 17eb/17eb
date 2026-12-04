@@ -1,0 +1,39 @@
+name: Update galaxy profile
+
+on:
+  schedule:
+    - cron: "17 16 * * *"   # every day at 00:17 Manila time
+  workflow_dispatch:         # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: [galaxy.yml, scripts/**]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Generate SVGs and README
+        env:
+          # Optional: add a GALAXY_TOKEN secret (a classic PAT with read:user)
+          # to include private contributions. Otherwise the built-in token is used.
+          GITHUB_TOKEN: ${{ secrets.GALAXY_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python scripts/galaxy.py
+
+      - name: Commit changes
+        run: |
+          git config user.name  "galaxy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          git diff --staged --quiet || git commit -m "chore: update galaxy"
+          git push
