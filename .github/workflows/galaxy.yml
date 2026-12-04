@@ -6,7 +6,7 @@ on:
   workflow_dispatch:         # "Run workflow" button in the Actions tab
   push:
     branches: [main]
-    paths: [galaxy.yml, scripts/**]
+    paths: [galaxy.yml, scripts/**, tests/**]
 
 permissions:
   contents: write
@@ -21,7 +21,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install pyyaml
+      - run: pip install pyyaml pytest
+
+      - name: Test the generator
+        run: python -m pytest -q
 
       - name: Generate SVGs and README
         env:
