@@ -42,6 +42,7 @@ projects:
 # The spiral: one star per day of the last year, oldest at the centre.
 galaxy:
   intro: true             # stars draw in from centre to today on load
+  spin_seconds: 360       # one slow turn of the disc (0 = still)
   regions:                # each project's busiest stretch becomes a labelled cluster
     enabled: true
     tint: false           # true = one muted colour per project
