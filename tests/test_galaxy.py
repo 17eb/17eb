@@ -58,19 +58,46 @@ def test_assign_days_picks_busiest_project_and_breaks_ties_by_order():
     assert got == {0: 0, 1: 1}
 
 
-def test_place_label_avoids_placed_boxes_and_stays_in_canvas():
+def test_project_turns_the_disc_and_tilts_it():
+    # Unturned: a disc point keeps its x and is squashed in y.
+    assert g.project(100, 50) == (g.GCX + 100, g.GCY + 50 * g.TILT)
+    # A quarter turn in the spin direction (CSS rotate(-90deg)).
+    x, y = g.project(100, 0, 90)
+    assert x == pytest.approx(g.GCX) and y == pytest.approx(g.GCY - 100 * g.TILT)
+
+
+def test_place_label_stays_clear_through_the_whole_turn():
+    angles = g.orbit_angles(360)
+    assert len(angles) == 36
     placed = []
-    for k in range(12):
-        x, y, _ = g.day_position(200 + k, 365, f"2026-06-{k + 1:02d}")
-        spot = g.place_label(x, y, f"Project {k}", "12 commits", placed)
+    for k in range(10):
+        x, y, _ = g.day_position(120 + 20 * k, 365, f"2026-06-{k + 1:02d}")
+        spot = g.place_label(x, y, f"Project {k}", "12 commits", placed,
+                             (), angles)
         if spot is None:
             continue
-        box = spot["box"]
-        assert 0 <= box[0] and box[2] <= g.W
-        assert 0 <= box[1] and box[3] <= g.LABEL_BOTTOM
-        assert not any(g.boxes_overlap(box, b) for b in placed)
-        placed.append(box)
-    assert len(placed) >= 6
+        for a_i, box in enumerate(spot["boxes"]):
+            assert g.MARGIN <= box[0] and box[2] <= g.W - g.MARGIN
+            assert g.MARGIN <= box[1] and box[3] <= g.CAPTION_TOP
+            for other in placed:
+                assert not g.boxes_overlap(box, other["boxes"][a_i])
+                assert not any(g._in_box(pt, box)
+                               for pt in other["leads"][a_i])
+        placed.append(spot)
+    assert len(placed) >= 5
+
+
+def test_milestone_on_a_cluster_shares_its_label():
+    regions = [dict(j=1, start=10, end=31, anchor=20)]
+    index = {"d18": 18, "d40": 40}
+    ms = [{"date": "d18", "label": "Hack"}, {"date": "d40", "label": "Far"}]
+    assert g.merge_milestones(regions, ms, index) == ({1: "Hack"}, {0})
+
+
+@pytest.mark.parametrize("kind", ["sparse", "demo", "heavy"])
+def test_every_label_finds_room(cfg, kind, capsys):
+    g.render(cfg, g.demo_data(cfg, kind, TODAY))
+    assert "no room for label" not in capsys.readouterr().err
 
 
 def test_find_regions_respects_min_commits(cfg):
@@ -109,11 +136,45 @@ def test_every_text_keeps_repeated_spaces(cfg):
                 assert "white-space:pre" in tag, path
 
 
-def test_spiral_has_reduced_motion_and_no_rotation(cfg):
+def test_spin_and_counter_spin_share_one_duration(cfg):
     svg = g.render(cfg, g.demo_data(cfg, "demo", TODAY))[
         "assets/spiral-dark.svg"]
-    assert "prefers-reduced-motion:reduce" in svg
-    assert "rotate" not in svg and "scale(1 .6)" not in svg
+    spin = re.search(r"\.sp\{animation:sp ([\d.]+)s", svg).group(1)
+    back = re.search(r"\.cs\{animation:cs ([\d.]+)s", svg).group(1)
+    assert spin == back == f"{cfg['galaxy']['spin_seconds']:g}"
+    assert "rotate(-360deg)" in svg and "rotate(360deg)" in svg
+    assert 'class="sp"' in svg and 'class="cs"' in svg
+
+
+def test_reduced_motion_stops_every_animation(cfg):
+    svg = g.render(cfg, g.demo_data(cfg, "demo", TODAY))[
+        "assets/spiral-dark.svg"]
+    rule = re.search(r"prefers-reduced-motion:reduce\)\{([^}]*)\{", svg)
+    stopped = set(rule.group(1).split(","))
+    animated = set(re.findall(r"(\.[a-z0-9]+)\{animation:", svg))
+    assert animated <= stopped
+
+
+def test_spin_can_be_turned_off(cfg):
+    cfg["galaxy"]["spin_seconds"] = 0
+    svg = g.render(cfg, g.demo_data(cfg, "demo", TODAY))[
+        "assets/spiral-dark.svg"]
+    assert "rotate(" not in svg and 'class="cs"' not in svg
+
+
+def test_galaxy_sits_in_a_dark_panel_in_both_themes(cfg):
+    files = g.render(cfg, g.demo_data(cfg, "demo", TODAY))
+    for theme in ("dark", "light"):
+        assert f'fill="{g.SPACE}"' in files[f"assets/spiral-{theme}.svg"]
+
+
+def test_only_the_busiest_project_wears_a_ring(cfg):
+    files = g.render(cfg, g.demo_data(cfg, "demo", TODAY))
+    rows = {k: v for k, v in files.items()
+            if "/project-" in k and k.endswith("-dark.svg")}
+    ringed = [k for k, v in rows.items() if 'clipPath id="far"' in v]
+    assert ringed == ["assets/project-02-dark.svg"]  # COBOL Bridge: 140
+    assert all('clipPath id="body"' in v for v in rows.values())
 
 
 def test_missions_row_has_no_gaps_and_rounds_width_down(cfg):
