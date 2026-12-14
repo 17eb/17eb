@@ -4,7 +4,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="DEB - software engineer · building with language models"></picture>
 
-<a href="https://linkedin.com/in/karl-deavin-san-juan-4629a6370"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-0-dark.svg"><img src="assets/link-0-light.svg" alt="linkedin"></picture></a><a href="https://github.com/17eb"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-1-dark.svg"><img src="assets/link-1-light.svg" alt="github"></picture></a><a href="mailto:deavinsanjuan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-2-dark.svg"><img src="assets/link-2-light.svg" alt="email"></picture></a>
+<a href="https://www.linkedin.com/in/17eb/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-0-dark.svg"><img src="assets/link-0-light.svg" alt="linkedin.com/in/17eb"></picture></a><a href="https://github.com/17eb"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-1-dark.svg"><img src="assets/link-1-light.svg" alt="github.com/17eb"></picture></a><a href="mailto:deavinsanjuan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-2-dark.svg"><img src="assets/link-2-light.svg" alt="deavinsanjuan@gmail.com"></picture></a>
 
 <br>
 

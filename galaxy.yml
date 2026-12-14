@@ -9,11 +9,11 @@ name: DEB
 tagline: software engineer · building with language models
 
 links:                    # shown as small text links under the header
-  - label: linkedin
-    url: https://linkedin.com/in/karl-deavin-san-juan-4629a6370
-  - label: github
+  - label: linkedin.com/in/17eb
+    url: https://www.linkedin.com/in/17eb/
+  - label: github.com/17eb
     url: https://github.com/17eb
-  - label: email
+  - label: deavinsanjuan@gmail.com
     url: mailto:deavinsanjuan@gmail.com
 
 about:
