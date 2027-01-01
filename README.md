@@ -8,7 +8,7 @@
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/spiral-dark.svg"><img src="assets/spiral-light.svg" width="100%" alt="966 contributions in the last year, drawn as a spiral galaxy"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/spiral-dark.svg"><img src="assets/spiral-light.svg" width="100%" alt="967 contributions in the last year, drawn as a spiral galaxy"></picture>
 
 </div>
 
